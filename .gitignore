@@ -7,6 +7,7 @@ __pycache__/
 
 # Local drafts and working files. Keep the final Overleaf project.
 /Doc/Archive/
+/Doc/Final/Acoustic Anatomy of a Voice - 4 pages.pdf
 /Doc/Editable/*
 !/Doc/Editable/VoiceReport-Overleaf.zip
 /Doc/LaTeX/

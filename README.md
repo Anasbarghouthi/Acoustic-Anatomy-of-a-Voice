@@ -12,18 +12,18 @@ How does a speaker turn a statement into a question without changing a single wo
 
 ## Explore the analysis
 
-The [notebook](Acoustic_Anatomy_of_a_Voice.ipynb) takes five **16 kHz mono recordings** through six experiments. The [full report](Doc/Final/Acoustic%20Anatomy%20of%20a%20Voice.pdf) includes an abstract and separate pages for the contents, figures and tables. The [four-page report](Doc/Final/Acoustic%20Anatomy%20of%20a%20Voice%20-%204%20pages.pdf) puts all three lists on the cover and includes the same analysis.
+The [notebook](Acoustic_Anatomy_of_a_Voice.ipynb) takes five **16 kHz mono recordings** through six experiments. The [report](Doc/Final/Acoustic%20Anatomy%20of%20a%20Voice.pdf) opens with an abstract and linked lists of sections, figures and tables. The page numbers below match the printed numbers in the report, starting with **Speech sounds** on page 1.
 
-To edit the [LaTeX project](Doc/Editable/VoiceReport-Overleaf.zip) in Overleaf, choose `main.tex` for the full report, `compact.tex` for the four-page version or `reflection.tex` for the [reflection](Doc/Final/Reflection.pdf).
+To edit the [LaTeX project](Doc/Editable/VoiceReport-Overleaf.zip) in Overleaf, choose `main.tex` for the report or `reflection.tex` for the [reflection](Doc/Final/Reflection.pdf).
 
-| Part | What to look for | Page in four-page report |
+| Part | What to look for | Report page |
 | :-- | :-- | :--: |
-| 1 · Phonetic annotation | In [*bat* and *pat*](Audios/Recordings/words.wav), listen for the delay between the release of /p/ and the vowel. It lasts **85 ms** in *pat*. | 2 |
-| 2 · Short-time analysis | Energy and zero crossings separate voiced speech, unvoiced speech and silence across **596 frames**. | 2 |
-| 3 · Spectrograms | A 5 ms window reveals a stop burst. A 40 ms window separates pitch harmonics. | 3 |
-| 4 · Pitch tracking | Two pitch estimators respond differently as white noise masks the voice. | 3 |
-| 5 · Vowel synthesis | Changing the excitation of a fixed vocal tract model produces [voiced and whispered vowels](#voiced-and-whispered-vowels). | 4 |
-| 6 · Speech perception | Three listeners transcribed the same sentence at [three bandwidths](#how-much-speech-survives-filtering). | 4 |
+| 1 · Phonetic annotation | In [*bat* and *pat*](Audios/Recordings/words.wav), listen for the delay between the release of /p/ and the vowel. It lasts **85 ms** in *pat*. | 1 |
+| 2 · Short-time analysis | Energy and zero crossings separate voiced speech, unvoiced speech and silence across **596 frames**. | 1 |
+| 3 · Spectrograms | A 5 ms window reveals a stop burst. A 40 ms window separates pitch harmonics. | 2 |
+| 4 · Pitch tracking | Two pitch estimators respond differently as white noise masks the voice. | 2 |
+| 5 · Vowel synthesis | Changing the excitation of a fixed vocal tract model produces [voiced and whispered vowels](#voiced-and-whispered-vowels). | 3 |
+| 6 · Speech perception | Three listeners transcribed the same sentence at [three bandwidths](#how-much-speech-survives-filtering). | 3 |
 
 ## What happens to pitch in noise?
 
