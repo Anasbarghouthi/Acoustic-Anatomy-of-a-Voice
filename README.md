@@ -12,9 +12,11 @@ How does a speaker turn a statement into a question without changing a single wo
 
 ## Explore the analysis
 
-The [notebook](Acoustic_Anatomy_of_a_Voice.ipynb) takes five **16 kHz mono recordings** through six experiments. The [four-page report](Doc/Final/Acoustic%20Anatomy%20of%20a%20Voice.pdf) explains the results, and the [reflection](Doc/Final/Reflection.pdf) examines where the estimates disagreed with the reference. The cover links to all six sections, ten figures and four tables. Download the [LaTeX project](Doc/Editable/VoiceReport-Overleaf.zip) to edit the report and reflection in Overleaf.
+The [notebook](Acoustic_Anatomy_of_a_Voice.ipynb) takes five **16 kHz mono recordings** through six experiments. The [full report](Doc/Final/Acoustic%20Anatomy%20of%20a%20Voice.pdf) includes an abstract and separate pages for the contents, figures and tables. The [four-page report](Doc/Final/Acoustic%20Anatomy%20of%20a%20Voice%20-%204%20pages.pdf) puts all three lists on the cover and includes the same analysis.
 
-| Part | What to look for | Page |
+To edit the [LaTeX project](Doc/Editable/VoiceReport-Overleaf.zip) in Overleaf, choose `main.tex` for the full report, `compact.tex` for the four-page version or `reflection.tex` for the [reflection](Doc/Final/Reflection.pdf).
+
+| Part | What to look for | Page in four-page report |
 | :-- | :-- | :--: |
 | 1 · Phonetic annotation | In [*bat* and *pat*](Audios/Recordings/words.wav), listen for the delay between the release of /p/ and the vowel. It lasts **85 ms** in *pat*. | 2 |
 | 2 · Short-time analysis | Energy and zero crossings separate voiced speech, unvoiced speech and silence across **596 frames**. | 2 |
@@ -83,5 +85,5 @@ Choose **Run → Run All Cells**. The notebook reads [the original WAVs](Audios/
 
 | Contributor | Work |
 | :-- | :-- |
-| Anas Barghouthi | Parts 1–2 · Phonetic annotation and short-time analysis |
+| Anas Dawoud | Parts 1–2 · Phonetic annotation and short-time analysis |
 | Abdulrahman Atyani | Parts 3–6 · Spectrograms, pitch, synthesis and perception |
