@@ -12,15 +12,15 @@ How does a speaker turn a statement into a question without changing a single wo
 
 ## Explore the analysis
 
-The [notebook](Acoustic_Anatomy_of_a_Voice.ipynb) takes five **16 kHz mono recordings** through six experiments. The [four-page report](Doc/Final/Acoustic%20Anatomy%20of%20a%20Voice.pdf) explains the results, and the [reflection](Doc/Final/Reflection.pdf) examines where the estimates disagreed with the reference.
+The [notebook](Acoustic_Anatomy_of_a_Voice.ipynb) takes five **16 kHz mono recordings** through six experiments. The [four-page report](Doc/Final/Acoustic%20Anatomy%20of%20a%20Voice.pdf) explains the results, and the [reflection](Doc/Final/Reflection.pdf) examines where the estimates disagreed with the reference. The cover links to all six sections, ten figures and four tables. Download the [LaTeX project](Doc/Editable/VoiceReport-Overleaf.zip) to edit the report and reflection in Overleaf.
 
-| Part | What to look for | Report |
+| Part | What to look for | Page |
 | :-- | :-- | :--: |
-| 1 · Phonetic annotation | In [*bat* and *pat*](Audios/Recordings/words.wav), listen for the delay between the release of /p/ and the vowel. It lasts **85 ms** in *pat*. | 1 |
-| 2 · Short-time analysis | Energy and zero crossings separate voiced speech, unvoiced speech and silence across **596 frames**. | 1–2 |
-| 3 · Spectrograms | A 5 ms window reveals a stop burst. A 40 ms window separates pitch harmonics. | 2 |
-| 4 · Pitch tracking | Two pitch estimators respond differently as white noise masks the voice. | 2–3 |
-| 5 · Vowel synthesis | Changing the excitation of a fixed vocal tract model produces [voiced and whispered vowels](#voiced-and-whispered-vowels). | 3 |
+| 1 · Phonetic annotation | In [*bat* and *pat*](Audios/Recordings/words.wav), listen for the delay between the release of /p/ and the vowel. It lasts **85 ms** in *pat*. | 2 |
+| 2 · Short-time analysis | Energy and zero crossings separate voiced speech, unvoiced speech and silence across **596 frames**. | 2 |
+| 3 · Spectrograms | A 5 ms window reveals a stop burst. A 40 ms window separates pitch harmonics. | 3 |
+| 4 · Pitch tracking | Two pitch estimators respond differently as white noise masks the voice. | 3 |
+| 5 · Vowel synthesis | Changing the excitation of a fixed vocal tract model produces [voiced and whispered vowels](#voiced-and-whispered-vowels). | 4 |
 | 6 · Speech perception | Three listeners transcribed the same sentence at [three bandwidths](#how-much-speech-survives-filtering). | 4 |
 
 ## What happens to pitch in noise?

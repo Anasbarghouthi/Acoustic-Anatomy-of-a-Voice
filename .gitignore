@@ -5,9 +5,10 @@ __pycache__/
 .ipynb_checkpoints/
 *.py[cod]
 
-# Local authoring files. Publish the assignment and final PDFs.
+# Local drafts and working files. Keep the final Overleaf project.
 /Doc/Archive/
-/Doc/Editable/
+/Doc/Editable/*
+!/Doc/Editable/VoiceReport-Overleaf.zip
 /Doc/LaTeX/
 
 # Plots can be exported from the notebook on demand.
