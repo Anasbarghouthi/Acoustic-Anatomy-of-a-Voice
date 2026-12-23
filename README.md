@@ -2,73 +2,67 @@
 
 **Spoken Language Processing · Birzeit University · Fall 2026/2027**
 
-[Open the notebook](Acoustic_Anatomy_of_a_Voice.ipynb) · [Listen to the recording](Audios/sentence.wav) · [Run locally](#run-locally) · [Assignment brief](Doc/SLP_Assignment_F2026.pdf)
+[Read the report](Doc/Final/Acoustic%20Anatomy%20of%20a%20Voice.pdf) · [Open the Python notebook](Acoustic_Anatomy_of_a_Voice.ipynb) · [Listen to the sentence](Audios/Recordings/sentence.wav) · [Assignment brief](Doc/Assignment/SLP_Assignment_F2026.pdf) · [Reflection](Doc/Final/Reflection.pdf)
 
-What changes when *“She bought the red car.”* becomes *“She bought the red car?”* The words stay the same. In this recording, the statement stays near **110–147 Hz**, while the question reaches **343 Hz** on *she* and rises again on *car*.
+How does a speaker turn a statement into a question without changing a single word? In our recording, the pitch more than doubles on *she* and rises again on *car*.
 
-![Pitch contours for the same sentence spoken as a statement and a question. The question has two prominent peaks.](part4_intonation.png)
+![Pitch and waveform for “She bought the red car.” and “She bought the red car?” The statement peaks at 147 Hz and the question at 343 Hz.](Doc/intonation.svg)
 
-The curves show fundamental frequency (F₀) estimated by pYIN. Gaps mark frames where the tracker found no reliable pitch. Each panel uses its own time origin.
+*The upper curves show pitch estimated by pYIN. Gaps indicate frames it marked unvoiced. The waveforms below show the same intervals in the original recording.*
 
-## Explore the notebook
+## Explore the analysis
 
-The analysis starts with [five 16 kHz mono recordings](Audios/) and follows one speaker from individual sounds to a three-listener transcription test.
+The [notebook](Acoustic_Anatomy_of_a_Voice.ipynb) takes five **16 kHz mono recordings** through six experiments. The [four-page report](Doc/Final/Acoustic%20Anatomy%20of%20a%20Voice.pdf) explains the results, and the [reflection](Doc/Final/Reflection.pdf) examines where the estimates disagreed with the reference.
 
-| Part | Question | Explore |
-| --- | --- | --- |
-| 1 · Phonetics | How do *sip* and *ship*, or *bat* and *pat*, differ in the waveform? | [Word boundaries](Doc/LaTeX/figures/words.png) |
-| 2 · Short-time analysis | Can energy and zero crossings separate silence, voiced speech and unvoiced speech? | [Frame decisions](Doc/LaTeX/figures/frames.png) · [Window comparison](Doc/LaTeX/figures/spectra.png) |
-| 3 · Spectrograms | Why does a 5 ms window reveal bursts while a 40 ms window separates harmonics? | [Annotated spectrograms](part3_spectrograms.png) |
-| 4 · Pitch | Which pitch tracker handles white noise better? | [pYIN comparison](part4_pitch_comparison.png) · [Noise test](part4_noise_test.png) |
-| 5 · Vowel synthesis | What happens when noise replaces the pulses driving a vocal tract model? | [LPC envelopes](part5_lpc_envelopes.png) · [Vowel chart](part5_vowel_chart.png) |
-| 6 · Perception | How much speech can listeners recognize as bandwidth narrows? | [Listening scores](part6_intelligibility.png) · [Linear and mel scales](part6_linear_vs_mel.png) |
+| Part | What to look for | Report |
+| :-- | :-- | :--: |
+| 1 · Phonetic annotation | In [*bat* and *pat*](Audios/Recordings/words.wav), listen for the delay between the release of /p/ and the vowel. It lasts **85 ms** in *pat*. | 1 |
+| 2 · Short-time analysis | Energy and zero crossings separate voiced speech, unvoiced speech and silence across **596 frames**. | 1–2 |
+| 3 · Spectrograms | A 5 ms window reveals a stop burst. A 40 ms window separates pitch harmonics. | 2 |
+| 4 · Pitch tracking | Two pitch estimators respond differently as white noise masks the voice. | 2–3 |
+| 5 · Vowel synthesis | Changing the excitation of a fixed vocal tract model produces [voiced and whispered vowels](#voiced-and-whispered-vowels). | 3 |
+| 6 · Speech perception | Three listeners transcribed the same sentence at [three bandwidths](#how-much-speech-survives-filtering). | 4 |
 
-## What the recordings reveal
+## What happens to pitch in noise?
 
-### 1. The delay in *pat* lasts 85 milliseconds
+We compared autocorrelation (ACF) and the average magnitude difference function (AMDF) against pYIN on the clean recording. Both trackers used 40 ms frames with a 10 ms hop. Of 594 frames, pYIN marked **220** as voiced.
 
-In [the six-word recording](Audios/words.wav), the lips release the /p/ in *pat* at 100 ms. Regular vowel pulses begin at 185 ms. The gap between those events is the **voice onset time**.
+| Signal-to-noise ratio | ACF voiced matches | AMDF voiced matches | ACF pitch error | AMDF pitch error |
+| :-- | --: | --: | --: | --: |
+| Clean | 202 | 178 | 0.56 Hz | 0.85 Hz |
+| 20 dB | 197 | 162 | 0.79 Hz | 0.73 Hz |
+| 10 dB | 176 | 124 | 0.84 Hz | 0.68 Hz |
+| 0 dB | **142** | **38** | 1.04 Hz | 1.35 Hz |
 
-![Six word waveforms and an enlarged view of pat showing closure, release, aspiration and vowel onset.](Doc/LaTeX/figures/words.png)
+At 10 dB, AMDF appears more accurate, but it finds pitch in 52 fewer reference-voiced frames than ACF. Mean absolute pitch error only covers frames that both the tracker and pYIN call voiced. The match counts show how much speech each estimate represents.
 
-### 2. A small pitch error can hide missed speech
+## Listen to the experiments
 
-Two pitch trackers analyze 40 ms frames every 10 ms. We compare autocorrelation (ACF) and the average magnitude difference function (AMDF) with a clean pYIN reference, then add white noise at three signal-to-noise ratios (SNRs).
+### Voiced and whispered vowels
 
-| Input | ACF pitch MAE | AMDF pitch MAE | ACF voicing errors | AMDF voicing errors |
-| --- | ---: | ---: | ---: | ---: |
-| Clean | 0.56 Hz | 0.85 Hz | 52 | 46 |
-| 20 dB SNR | 0.79 Hz | 0.73 Hz | 49 | 62 |
-| 10 dB SNR | 0.84 Hz | 0.68 Hz | 60 | 98 |
-| 0 dB SNR | 1.04 Hz | 1.35 Hz | 86 | 182 |
+Compare each original vowel with two synthetic versions. Both use the same order-16 linear predictive coding (LPC) filter. A pulse train produces a regular pitch, while white noise creates a breathier sound.
 
-At 10 dB, AMDF's mean absolute pitch error fell to 0.68 Hz, yet its voicing errors more than doubled from 46 to 98. Mean absolute error (MAE) includes only frames that both the tracker and pYIN marked voiced. The voicing count covers **all 594 frames**.
+| File label | Original | Pulse train | White noise |
+| :--: | :-- | :-- | :-- |
+| /a/ | [Recorded /a/](Audios/Recordings/vowel_a.wav) | [Voiced /a/](Audios/Synthesized/voiced_a.wav) | [Whispered /a/](Audios/Synthesized/whispered_a.wav) |
+| /i/ | [Recorded /i/](Audios/Recordings/vowel_i.wav) | [Voiced /i/](Audios/Synthesized/voiced_i.wav) | [Whispered /i/](Audios/Synthesized/whispered_i.wav) |
+| /u/ | [Recorded /u/](Audios/Recordings/vowel_u.wav) | [Voiced /u/](Audios/Synthesized/voiced_u.wav) | [Whispered /u/](Audios/Synthesized/whispered_u.wav) |
 
-### 3. Listeners recognized five more words at 4 kHz than at 1 kHz
+### How much speech survives filtering?
 
-Try the filtered recordings in order. Listen for the initial *sh* in *she* and the consonants at the ends of words.
+Start at 1 kHz and listen for the *sh* in *she* as the cutoff rises. Each listener heard five words as a statement and the same five as a question.
 
-| Recording | Words correct across three listeners | Accuracy |
-| --- | ---: | ---: |
-| [1 kHz cutoff](sentence_LP_1000.wav) | 25 / 30 | 83.3% |
-| [2 kHz cutoff](sentence_LP_2000.wav) | 26 / 30 | 86.7% |
-| [4 kHz cutoff](sentence_LP_4000.wav) | 30 / 30 | 100% |
+| Low-pass recording | Correct words across three listeners | Accuracy |
+| :-- | --: | --: |
+| [1 kHz](Audios/Filtered/sentence_LP_1000.wav) | 25 / 30 | 83.3% |
+| [2 kHz](Audios/Filtered/sentence_LP_2000.wav) | 26 / 30 | 86.7% |
+| [4 kHz](Audios/Filtered/sentence_LP_4000.wav) | 30 / 30 | 100% |
 
-Each listener transcribed ten words per version. With only three listeners and the same sentence repeated, familiarity may have helped later scores.
-
-## Listen to the source–filter model
-
-Each row uses the same vocal tract filter for both synthesized sounds. A pulse train gives the voiced sound a regular pitch. White noise produces a breathier sound while preserving the filter's resonances.
-
-| Vowel label | Original recording | Pulse train | White noise |
-| :---: | --- | --- | --- |
-| /a/ | [Recorded /a/](Audios/vowel_a.wav) | [Voiced /a/](voiced_a.wav) | [Whispered /a/](whispered_a.wav) |
-| /i/ | [Recorded /i/](Audios/vowel_i.wav) | [Voiced /i/](voiced_i.wav) | [Whispered /i/](whispered_i.wav) |
-| /u/ | [Recorded /u/](Audios/vowel_u.wav) | [Voiced /u/](voiced_u.wav) | [Whispered /u/](whispered_u.wav) |
+The scores come from one speaker and three listeners. Hearing the same sentence repeatedly may have helped listeners recognize words on later trials.
 
 ## Run locally
 
-Clone the repository and create a Python virtual environment.
+Tested with **Python 3.13**. Clone the project and create a virtual environment.
 
 ```bash
 git clone https://github.com/Anasbarghouthi/Acoustic-Anatomy-of-a-Voice.git
@@ -76,20 +70,18 @@ cd Acoustic-Anatomy-of-a-Voice
 python -m venv .venv
 ```
 
-Activate it with `.\.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` on macOS and Linux. Then install the notebook dependencies and start JupyterLab.
+Activate it with `.\.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` on macOS and Linux. Then run the following commands.
 
 ```bash
-python -m pip install jupyterlab ipykernel numpy scipy librosa matplotlib soundfile pandas
+python -m pip install -r requirements.txt
 python -m jupyterlab Acoustic_Anatomy_of_a_Voice.ipynb
 ```
 
-Choose **Run → Run All Cells**. Keep the original WAV files in `Audios/`. The notebook displays the figures and audio players inline. Running it again rewrites the generated plots and WAV files in the project folder.
+Choose **Run → Run All Cells**. The notebook reads [the original WAVs](Audios/Recordings/) and recreates the [synthesized vowels](Audios/Synthesized/) and [filtered sentences](Audios/Filtered/). Figures and audio players appear inline. Set `EXPORT_PNG = True` in the first code cell to save high-resolution plots in `Exports/Figures/`.
 
-## Project credits
+## Contributors
 
 | Contributor | Work |
-| --- | --- |
+| :-- | :-- |
 | Anas Barghouthi | Parts 1–2 · Phonetic annotation and short-time analysis |
-| Abdulrahman Atyani | Parts 3–6 · Spectrograms, pitch tracking, synthesis and perception |
-
-The [LaTeX source](Doc/LaTeX/main.tex) covers Parts 1 and 2. The [notebook](Acoustic_Anatomy_of_a_Voice.ipynb) contains all six parts.
+| Abdulrahman Atyani | Parts 3–6 · Spectrograms, pitch, synthesis and perception |

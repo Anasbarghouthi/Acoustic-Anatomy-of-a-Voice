@@ -1,0 +1,11 @@
+# Notebook runtime
+jupyterlab>=4,<5
+ipykernel>=6
+ipython>=8
+
+# Audio, signal processing and plots
+librosa>=0.10.2
+matplotlib>=3.8
+numpy>=1.26
+scipy>=1.12
+soundfile>=0.12

@@ -1,0 +1,20 @@
+.venv/
+.vscode/
+.idea/
+__pycache__/
+.ipynb_checkpoints/
+*.py[cod]
+
+# Local authoring files. Publish the assignment and final PDFs.
+/Doc/Archive/
+/Doc/Editable/
+/Doc/LaTeX/
+
+# Plots can be exported from the notebook on demand.
+/Exports/
+/part*.png
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+~$*
