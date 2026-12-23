@@ -80,10 +80,3 @@ python -m jupyterlab Acoustic_Anatomy_of_a_Voice.ipynb
 ```
 
 Choose **Run → Run All Cells**. The notebook reads [the original WAVs](Audios/Recordings/) and recreates the [synthesized vowels](Audios/Synthesized/) and [filtered sentences](Audios/Filtered/). Figures and audio players appear inline. Set `EXPORT_PNG = True` in the first code cell to save high-resolution plots in `Exports/Figures/`.
-
-## Contributors
-
-| Contributor | Work |
-| :-- | :-- |
-| Anas Dawoud | Parts 1–2 · Phonetic annotation and short-time analysis |
-| Abdulrahman Atyani | Parts 3–6 · Spectrograms, pitch, synthesis and perception |
